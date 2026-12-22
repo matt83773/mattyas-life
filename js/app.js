@@ -1,30 +1,52 @@
 
 /* =====================================
-   MATTYAS LIFE — MAIN APPLICATION
+   MATTYAS LIFE — DASHBOARD V2
    ===================================== */
 
 const MattyasApp = {
 
   init() {
     this.render();
-    this.updateDate();
+    this.updateClock();
+
+    setInterval(() => this.updateClock(), 1000);
 
     window.addEventListener("mattyas:navigate", (event) => {
       this.renderPage(event.detail.page);
     });
   },
 
-  updateDate() {
+  updateClock() {
+    const clock = document.getElementById("clock");
     const date = document.getElementById("current-date");
 
+    const now = new Date();
+
+    if (clock) {
+      clock.textContent = now.toLocaleTimeString("fr-FR", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+    }
+
     if (date) {
-      date.textContent = new Intl.DateTimeFormat("fr-FR", {
+      date.textContent = now.toLocaleDateString("fr-FR", {
         weekday: "long",
         day: "numeric",
         month: "long",
         year: "numeric"
-      }).format(new Date());
+      });
     }
+  },
+
+  navLink(id, icon, label) {
+    return `
+      <a href="#${id}" class="nav-link"
+         data-page="${id}">
+        <span>${icon}</span> ${label}
+      </a>
+    `;
   },
 
   render() {
@@ -64,36 +86,34 @@ const MattyasApp = {
         </aside>
 
         <main class="main">
-          <header class="welcome">
-            <p id="current-date"></p>
-            <h1>Welcome back, <span>Mattyas.</span></h1>
-            <p class="subtitle">
-              Your life. Your space. Your rhythm.
-            </p>
+
+          <header class="topbar">
+            <div>
+              <p id="current-date"></p>
+              <h1>Welcome back, <span>Mattyas.</span></h1>
+              <p class="subtitle">
+                Your life. Your space. Your rhythm.
+              </p>
+            </div>
+
+            <div class="clock-card">
+              <span class="clock-label">LOCAL TIME</span>
+              <div id="clock">00:00:00</div>
+            </div>
           </header>
 
           <section id="page-content"></section>
-        </main>
 
+        </main>
       </div>
     `;
 
     this.renderPage("home");
-    this.updateDate();
-  },
-
-  navLink(id, icon, label) {
-    return `
-      <a href="#${id}" class="nav-link"
-         data-page="${id}">
-        <span>${icon}</span> ${label}
-      </a>
-    `;
+    this.updateClock();
   },
 
   renderPage(page) {
     const content = document.getElementById("page-content");
-
     if (!content) return;
 
     document.querySelectorAll(".nav-link").forEach(link => {
@@ -103,8 +123,12 @@ const MattyasApp = {
       );
     });
 
+    if (page === "home") {
+      this.renderDashboard(content);
+      return;
+    }
+
     const titles = {
-      home: "Overview",
       agenda: "My Agenda",
       tasks: "My Tasks",
       habits: "My Habits",
@@ -117,56 +141,115 @@ const MattyasApp = {
       settings: "Settings"
     };
 
-    if (page === "home") {
-      content.innerHTML = `
-        <h2 class="section-title">Your overview</h2>
+    content.innerHTML = `
+      <div class="page-heading">
+        <p class="eyebrow">MATTYAS LIFE / PERSONAL SPACE</p>
+        <h2>${titles[page] || "My space"}</h2>
+      </div>
 
-        <div class="dashboard-grid">
+      <div class="card">
+        <h3>${titles[page] || "My space"}</h3>
+        <p>This space is being prepared.</p>
+      </div>
+    `;
+  },
 
-          <div class="card">
-            <h2>◷ Today's agenda</h2>
-            <p>No events planned yet.</p>
-          </div>
+  renderDashboard(content) {
+    const tasks = MattyasStorage.get("tasks", []);
+    const completed = tasks.filter(task => task.completed).length;
+    const total = tasks.length;
 
-          <div class="card">
-            <h2>✓ Tasks</h2>
-            <p>No tasks added yet.</p>
-          </div>
+    const progress = total
+      ? Math.round((completed / total) * 100)
+      : 0;
 
-          <div class="card">
-            <h2>◇ Goals</h2>
-            <p>Your ambitions start here.</p>
-          </div>
+    content.innerHTML = `
+      <div class="page-heading">
+        <p class="eyebrow">YOUR PERSONAL SPACE</p>
+        <h2>Overview <span>✦</span></h2>
+      </div>
 
-          <div class="card">
-            <h2>↻ Habits</h2>
-            <p>Build your daily rhythm.</p>
-          </div>
-
+      <section class="welcome-banner">
+        <div>
+          <p class="eyebrow">A NEW DAY, A NEW CHAPTER</p>
+          <h2>Make today <span>count.</span></h2>
+          <p>Take your time. Stay focused. Keep moving forward.</p>
         </div>
-      `;
-    } else {
-      content.innerHTML = `
-        <h2 class="section-title">
-          ${titles[page] || "My space"}
-        </h2>
+        <div class="moon-decoration">☾</div>
+      </section>
+
+      <section class="stats-grid">
+
+        <div class="stat-card">
+          <span class="stat-icon">✓</span>
+          <p>COMPLETED TASKS</p>
+          <h3>${completed}<small> / ${total}</small></h3>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon">◇</span>
+          <p>DAILY PROGRESS</p>
+          <h3>${progress}%</h3>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon">◷</span>
+          <p>UPCOMING EVENTS</p>
+          <h3>0</h3>
+        </div>
+
+      </section>
+
+      <section class="dashboard-grid">
+
         <div class="card">
-          <h2>Coming soon</h2>
-          <p>This space is being prepared.</p>
+          <div class="card-heading">
+            <h3>◷ Today's agenda</h3>
+            <span>01</span>
+          </div>
+          <p>No events planned yet.</p>
         </div>
-      `;
-    }
+
+        <div class="card">
+          <div class="card-heading">
+            <h3>✓ My tasks</h3>
+            <span>02</span>
+          </div>
+          <p>${total} tasks created.</p>
+          <div class="progress-track">
+            <div class="progress-fill"
+                 style="width: ${progress}%"></div>
+          </div>
+          <small>${progress}% completed</small>
+        </div>
+
+        <div class="card">
+          <div class="card-heading">
+            <h3>◇ My goals</h3>
+            <span>03</span>
+          </div>
+          <p>Your ambitions start here.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-heading">
+            <h3>↻ My habits</h3>
+            <span>04</span>
+          </div>
+          <p>Build your daily rhythm.</p>
+        </div>
+
+      </section>
+    `;
   }
 
 };
 
 document.addEventListener("click", (event) => {
   const link = event.target.closest("[data-page]");
-
   if (!link) return;
 
   event.preventDefault();
-
   MattyasNavigation.navigate(link.dataset.page);
 });
 
@@ -175,7 +258,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js")
-      .then(() => console.log("MATTYAS LIFE: Offline ready"))
-      .catch(error => console.error("Service Worker:", error));
+      .catch(error => console.error(error));
   }
 });
