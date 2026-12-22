@@ -260,7 +260,96 @@ const MattyasApp = {
       "'": "&#039;"
     })[char]);
   },
-   
+
+
+  renderHabits(content) {
+    const habits = MattyasStorage.get("habits", []);
+    const today = new Date().toLocaleDateString("fr-CA");
+
+    content.innerHTML = `
+      <div class="page-heading">
+        <p class="eyebrow">MATTYAS LIFE / DAILY ROUTINE</p>
+        <h2>My Habits ✦</h2>
+        <p>Small actions. Consistent progress.</p>
+      </div>
+
+      <section class="task-panel">
+        <h3>Create a new habit</h3>
+        <form id="habit-form">
+          <input
+            id="habit-name"
+            type="text"
+            placeholder="e.g. Read for 15 minutes"
+            required
+          >
+          <button type="submit">+ Add habit</button>
+        </form>
+      </section>
+
+      <section class="task-panel">
+        <h3>Your daily habits (${habits.length})</h3>
+        <div id="habit-list">
+          ${habits.length === 0
+            ? "<p>No habits yet.</p>"
+            : habits.map((habit, index) => `
+              <div class="task-item">
+                <label>
+                  <input
+                    type="checkbox"
+                    data-index="${index}"
+                    ${habit.completedDates.includes(today) ? "checked" : ""}
+                  >
+                  ${this.escapeHTML(habit.name)}
+                </label>
+                <button data-delete="${index}" type="button">Delete</button>
+              </div>
+            `).join("")
+          }
+        </div>
+      </section>
+    `;
+
+    document.getElementById("habit-form").addEventListener("submit", event => {
+      event.preventDefault();
+
+      const name = document.getElementById("habit-name").value.trim();
+      if (!name) return;
+
+      habits.push({
+        name,
+        completedDates: []
+      });
+
+      MattyasStorage.save("habits", habits);
+      this.renderHabits(content);
+    });
+
+    content.querySelectorAll("[data-index]").forEach(checkbox => {
+      checkbox.addEventListener("change", () => {
+        const habit = habits[Number(checkbox.dataset.index)];
+
+        if (checkbox.checked) {
+          if (!habit.completedDates.includes(today)) {
+            habit.completedDates.push(today);
+          }
+        } else {
+          habit.completedDates = habit.completedDates.filter(date => date !== today);
+        }
+
+        MattyasStorage.save("habits", habits);
+        this.renderHabits(content);
+      });
+    });
+
+    content.querySelectorAll("[data-delete]").forEach(button => {
+      button.addEventListener("click", () => {
+        habits.splice(Number(button.dataset.delete), 1);
+        MattyasStorage.save("habits", habits);
+        this.renderHabits(content);
+      });
+    });
+  },
+
   renderDashboard(content) {
     const tasks = MattyasStorage.get("tasks", []);
     const completed = tasks.filter(task => task.completed).length;
