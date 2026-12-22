@@ -1,7 +1,7 @@
 
-/* =================================
-   MATTYAS LIFE — MAIN DESIGN
-   ================================= */
+/* =====================================
+   MATTYAS LIFE — VIOLET NIGHT V2
+   ===================================== */
 
 :root {
   --bg: #08060D;
@@ -11,6 +11,7 @@
   --violet: #C9B2FF;
   --white: #F5EFFF;
   --muted: #A69AAF;
+  --border: rgba(201, 178, 255, 0.13);
 }
 
 * {
@@ -36,16 +37,22 @@ button {
   min-height: 100vh;
 }
 
+/* SIDEBAR */
+
 .sidebar {
   width: 250px;
+  min-width: 250px;
   padding: 30px 20px;
   background: var(--surface);
-  border-right: 1px solid #292035;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
 }
 
 .logo {
-  font-size: 23px;
+  font-size: 22px;
   letter-spacing: 2px;
+  font-weight: 600;
   margin-bottom: 45px;
 }
 
@@ -55,19 +62,22 @@ button {
 
 .nav-title {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: 2px;
-  margin: 25px 0 12px;
+  margin: 24px 0 12px;
 }
 
 .nav-link {
-  display: block;
+  display: flex;
+  gap: 12px;
+  align-items: center;
   padding: 13px;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
   border-radius: 9px;
   color: var(--muted);
   text-decoration: none;
-  transition: 0.2s;
+  font-size: 14px;
+  transition: 0.25s;
 }
 
 .nav-link:hover,
@@ -76,80 +86,324 @@ button {
   color: var(--violet);
 }
 
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 30px;
+}
+
+/* MAIN */
+
 .main {
   flex: 1;
-  padding: 40px;
   min-width: 0;
+  padding: 38px;
 }
 
-.welcome {
-  margin-bottom: 35px;
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 45px;
 }
 
-.welcome p {
+#current-date {
   color: var(--muted);
-  margin-bottom: 10px;
+  font-size: 13px;
+  margin-bottom: 12px;
+  text-transform: capitalize;
 }
 
-.welcome h1 {
-  font-size: 32px;
+.topbar h1 {
+  font-size: 30px;
   font-weight: 400;
 }
 
-.welcome h1 span {
+.topbar h1 span,
+.page-heading h2 span {
   color: var(--violet);
 }
 
 .subtitle {
   color: var(--muted);
-  margin-top: 12px;
+  margin-top: 10px;
+  font-size: 14px;
 }
+
+/* CLOCK */
+
+.clock-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 24px;
+  text-align: center;
+  min-width: 175px;
+}
+
+.clock-label {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+#clock {
+  font-size: 24px;
+  color: var(--violet);
+  font-variant-numeric: tabular-nums;
+}
+
+/* PAGE HEADING */
+
+.page-heading {
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  color: var(--purple);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.page-heading h2 {
+  font-size: 23px;
+  font-weight: 500;
+}
+
+/* WELCOME BANNER */
+
+.welcome-banner {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 190px;
+  padding: 32px;
+  margin-bottom: 22px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background:
+    radial-gradient(
+      circle at 85% 50%,
+      rgba(155, 89, 182, 0.24),
+      transparent 38%
+    ),
+    linear-gradient(120deg, #171020, #100B18);
+}
+
+.welcome-banner h2 {
+  font-size: 28px;
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+
+.welcome-banner h2 span {
+  color: var(--violet);
+}
+
+.welcome-banner p:last-child {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.moon-decoration {
+  color: var(--violet);
+  font-size: 100px;
+  opacity: 0.8;
+  padding-right: 25px;
+  text-shadow: 0 0 35px rgba(201, 178, 255, 0.4);
+}
+
+/* STATISTICS */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  transition: 0.25s;
+}
+
+.stat-card:hover,
+.card:hover {
+  border-color: rgba(201, 178, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+.stat-icon {
+  display: block;
+  color: var(--violet);
+  font-size: 21px;
+  margin-bottom: 17px;
+}
+
+.stat-card p {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+
+.stat-card h3 {
+  font-size: 27px;
+  font-weight: 500;
+}
+
+.stat-card small {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* DASHBOARD WIDGETS */
 
 .dashboard-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: 18px;
 }
 
 .card {
   background: var(--surface);
-  border: 1px solid #292035;
-  border-radius: 15px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
   padding: 25px;
-  min-height: 170px;
+  min-height: 155px;
+  transition: 0.25s;
 }
 
-.card h2 {
-  font-size: 17px;
+.card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.card-heading h3,
+.card h3 {
+  font-size: 16px;
   font-weight: 500;
-  margin-bottom: 18px;
 }
 
-.card p {
+.card-heading span {
+  color: var(--purple);
+  font-size: 11px;
+}
+
+.card p,
+.card small {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13px;
 }
 
-@media (max-width: 750px) {
+/* PROGRESS BAR */
+
+.progress-track {
+  height: 6px;
+  width: 100%;
+  background: var(--surface-light);
+  border-radius: 20px;
+  margin: 17px 0 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--purple), var(--violet));
+  border-radius: 20px;
+  transition: width 0.3s;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .sidebar {
+    width: 210px;
+    min-width: 210px;
+  }
+
+  .main {
+    padding: 25px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
   .app {
     flex-direction: column;
   }
 
   .sidebar {
     width: 100%;
-    padding: 20px;
+    min-width: 0;
+    padding: 18px;
   }
 
   .logo {
     margin-bottom: 15px;
   }
 
-  .main {
-    padding: 24px 18px;
+  .sidebar nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
   }
 
+  .nav-title {
+    margin-top: 15px;
+  }
+
+  .nav-link {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .sidebar-bottom {
+    padding-top: 5px;
+  }
+
+  .main {
+    padding: 22px 16px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .clock-card {
+    width: 100%;
+  }
+
+  .stats-grid,
   .dashboard-grid {
     grid-template-columns: 1fr;
   }
-}
 
+  .welcome-banner {
+    padding: 22px;
+    min-height: 160px;
+  }
+
+  .welcome-banner h2 {
+    font-size: 23px;
+  }
+
+  .moon-decoration {
+    font-size: 65px;
+    padding: 0;
+  }
+}
