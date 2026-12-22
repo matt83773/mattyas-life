@@ -172,5 +172,10 @@ document.addEventListener("click", (event) => {
 
 document.addEventListener("DOMContentLoaded", () => {
   MattyasApp.init();
-});
 
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("MATTYAS LIFE: Offline ready"))
+      .catch(error => console.error("Service Worker:", error));
+  }
+});
