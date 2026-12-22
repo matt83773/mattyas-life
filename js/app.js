@@ -159,6 +159,103 @@ const MattyasApp = {
     `;
   },
 
+
+  renderTasks(content) {
+    const tasks = MattyasStorage.get("tasks", []);
+
+    content.innerHTML = `
+      <div class="page-heading">
+        <p class="eyebrow">MATTYAS LIFE / WORKSPACE</p>
+        <h2>My Tasks <span>✦</span></h2>
+        <p class="subtitle">Organize your mind. One task at a time.</p>
+      </div>
+
+      <div class="card">
+        <h3>Create a new task</h3>
+
+        <form id="task-form">
+          <input
+            id="task-title"
+            type="text"
+            placeholder="What needs to be done?"
+            required
+          >
+
+          <select id="task-priority">
+            <option value="low">Low priority</option>
+            <option value="medium" selected>Medium priority</option>
+            <option value="high">High priority</option>
+          </select>
+
+          <button type="submit">+ Add task</button>
+        </form>
+      </div>
+
+      <div class="card" style="margin-top:20px">
+        <h3>Your task list (${tasks.length})</h3>
+
+        <div id="task-list">
+          ${tasks.map((task, index) => `
+            <div class="task-item">
+              <label>
+                <input type="checkbox" data-complete="${index}"
+                  ${task.completed ? "checked" : ""}>
+                <span>${this.escapeHTML(task.title)}</span>
+              </label>
+              <span>${task.priority}</span>
+              <button type="button" data-delete="${index}">Delete</button>
+            </div>
+          `).join("") || "<p>No tasks yet.</p>"}
+        </div>
+      </div>
+    `;
+
+    document.getElementById("task-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const title = document.getElementById("task-title").value.trim();
+      const priority = document.getElementById("task-priority").value;
+
+      if (!title) return;
+
+      tasks.push({
+        id: Date.now(),
+        title,
+        priority,
+        completed: false
+      });
+
+      MattyasStorage.save("tasks", tasks);
+      this.renderTasks(content);
+    });
+
+    content.querySelectorAll("[data-complete]").forEach(input => {
+      input.addEventListener("change", () => {
+        tasks[Number(input.dataset.complete)].completed = input.checked;
+        MattyasStorage.save("tasks", tasks);
+        this.renderTasks(content);
+      });
+    });
+
+    content.querySelectorAll("[data-delete]").forEach(button => {
+      button.addEventListener("click", () => {
+        tasks.splice(Number(button.dataset.delete), 1);
+        MattyasStorage.save("tasks", tasks);
+        this.renderTasks(content);
+      });
+    });
+  },
+
+  escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[char]);
+  },
+   
   renderDashboard(content) {
     const tasks = MattyasStorage.get("tasks", []);
     const completed = tasks.filter(task => task.completed).length;
