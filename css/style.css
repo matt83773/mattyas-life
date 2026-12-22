@@ -324,6 +324,97 @@ button {
   transition: width 0.3s;
 }
 
+
+/* =====================================
+   TASKS — MATTYAS LIFE
+   ===================================== */
+
+#task-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+#task-form input,
+#task-form select {
+  flex: 1;
+  min-width: 180px;
+  padding: 14px;
+  color: var(--white);
+  background: var(--surface-light);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  outline: none;
+}
+
+#task-form input:focus,
+#task-form select:focus {
+  border-color: var(--violet);
+}
+
+#task-form button {
+  padding: 14px 22px;
+  color: var(--bg);
+  background: var(--violet);
+  border: none;
+  border-radius: 9px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+#task-form button:hover {
+  background: var(--purple);
+  color: white;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.task-item label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  color: var(--white);
+}
+
+.task-item input[type="checkbox"] {
+  accent-color: var(--purple);
+  width: 17px;
+  height: 17px;
+}
+
+.task-item > span {
+  color: var(--violet);
+  font-size: 12px;
+}
+
+.task-item button {
+  background: transparent;
+  color: #D88A9B;
+  border: 1px solid rgba(216,138,155,0.3);
+  padding: 7px 12px;
+  border-radius: 7px;
+}
+
+.task-item button:hover {
+  background: rgba(216,138,155,0.12);
+}
+
+.task-item:has(input:checked) label span {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+
 /* RESPONSIVE */
 
 @media (max-width: 900px) {
