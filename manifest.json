@@ -1,1 +1,15 @@
 
+{
+  "name": "MATTYAS LIFE",
+  "short_name": "MATTYAS",
+  "description": "Your life. Your space. Your rhythm.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#08060D",
+  "theme_color": "#08060D",
+  "icons": []
+}
+
