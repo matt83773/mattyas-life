@@ -120,12 +120,17 @@ const MattyasApp = {
       link.classList.toggle(
         "active",
         link.dataset.page === page
-      );
+      ); 
     });
 
     if (page === "tasks") {
       this.renderTasks(content);
       return;
+    }
+
+   if (page === "habits") {
+     this.renderHabits(content);
+     return;
     }
 
     if (page === "home") {
