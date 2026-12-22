@@ -123,6 +123,11 @@ const MattyasApp = {
       );
     });
 
+    if (page === "tasks") {
+      this.renderTasks(content);
+      return;
+    }
+
     if (page === "home") {
       this.renderDashboard(content);
       return;
