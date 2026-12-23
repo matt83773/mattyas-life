@@ -415,6 +415,44 @@ button {
 }
 
 
+/* HABITS */
+
+#habit-form {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+#habit-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #49365f;
+  border-radius: 10px;
+  background: #191421;
+  color: #fff;
+}
+
+#habit-form button {
+  padding: 14px 22px;
+  border: none;
+  border-radius: 10px;
+  background: #c9a7ff;
+  color: #100b18;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#habit-list {
+  margin-top: 18px;
+}
+
+#habit-list .task-item {
+  margin-bottom: 10px;
+}
+
+
+
 /* RESPONSIVE */
 
 @media (max-width: 900px) {
